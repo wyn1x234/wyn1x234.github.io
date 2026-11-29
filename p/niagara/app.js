@@ -2,6 +2,7 @@ const CONFIG = {
   seatsInVan: 7,
   bookedBase: 2,
   groupShown: 3,
+  launchRoute: "burlington",
   email: "uppercanadaexpress@gmail.com",
   formAction: "https://formsubmit.co/uppercanadaexpress@gmail.com",
   subject: "SaveOnCab — website enquiry"
@@ -36,7 +37,6 @@ const ROUTES = {
 
 const $ = (id) => document.getElementById(id);
 
-const routeEl = $("route");
 const dateEl = $("date");
 const seatsEl = $("seats");
 const bookedEl = $("booked");
@@ -73,11 +73,11 @@ function fillDates() {
 }
 
 function render() {
-  const route = ROUTES[routeEl.value];
+  const route = ROUTES[CONFIG.launchRoute];
   const seats = Number(seatsEl.value) || 1;
   const total = CONFIG.bookedBase + seats;
   const shown = Math.min(total, CONFIG.groupShown);
-  const fare = fareFor(CONFIG.groupShown, routeEl.value);
+  const fare = fareFor(CONFIG.groupShown, CONFIG.launchRoute);
 
   bookedEl.textContent = shown;
   fareEl.textContent = money(fare);
@@ -89,7 +89,7 @@ function render() {
 
   hintEl.textContent = total > CONFIG.groupShown
     ? "More than three want in. At 6:45 PM we finalise the groups — everyone rides, and no one pays more than this."
-    : "At 6:45 PM we finalise the groups. If more people join, your fare goes down — it never goes up.";
+    : "At 6:45 PM we finalise the groups. If more passengers join, your fare goes down — it never goes up.";
   hintEl.classList.remove("hint--warn");
 }
 
@@ -161,6 +161,7 @@ function submitForm(form, payload) {
 
 function wireBooking() {
   const form = $("book");
+  if (!form) return;
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const email = form.querySelector('[name="email"]');
@@ -175,7 +176,7 @@ function wireBooking() {
       email.focus();
       return;
     }
-    const route = ROUTES[routeEl.value];
+    const route = ROUTES[CONFIG.launchRoute];
     const seats = Number(seatsEl.value) || 1;
     submitForm(form, {
       type: "booking",
@@ -186,29 +187,32 @@ function wireBooking() {
       seats: seats,
       email: email.value.trim(),
       phone: phone.value.trim(),
-      fare: fareFor(CONFIG.groupShown, routeEl.value),
+      fare: fareFor(CONFIG.groupShown, CONFIG.launchRoute),
       passengers: CONFIG.bookedBase + seats
     });
   });
 }
 
 function wireCalc() {
-  const pickup = $("calcPickup");
-  const seats = $("calcSeats");
+  const route = $("calcRoute");
+  const range = $("calcRange");
+  const countEl = $("calcCount");
   const fareOut = $("calcFare");
   const totalOut = $("calcTotal");
   const timeOut = $("calcTime");
-  if (!pickup) return;
+  if (!route || !range) return;
 
   const update = () => {
-    const count = Number(seats.value) || 1;
-    const fare = fareFor(CONFIG.bookedBase + count, pickup.value);
+    const count = Number(range.value);
+    const fare = fareFor(count, route.value);
+    countEl.textContent = count;
     fareOut.textContent = money(fare);
     totalOut.textContent = money(fare * count);
-    timeOut.textContent = ROUTES[pickup.value].departure;
+    timeOut.textContent = ROUTES[route.value].departure;
   };
 
-  [pickup, seats].forEach((el) => el.addEventListener("change", update));
+  range.addEventListener("input", update);
+  route.addEventListener("change", update);
   update();
 }
 
@@ -234,9 +238,9 @@ function wireForms() {
   });
 }
 
-fillDates();
-[routeEl, dateEl, seatsEl].forEach((el) => el.addEventListener("change", render));
+if (dateEl) fillDates();
+if (seatsEl) seatsEl.addEventListener("change", render);
 wireBooking();
 wireForms();
 wireCalc();
-render();
+if (dateEl) render();
