@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SaveOnCab — shared taxi rides from Niagara Falls, every morning</title>
 <meta name="description" content="Shared morning rides from Niagara Falls: pay for your seat, not the whole taxi. Niagara Falls — St. Catharines — Burlington GO, plus more routes in development.">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#book">Skip to booking</a>
@@ -182,6 +182,11 @@
             </label>
           </div>
 
+          <label class="consent">
+            <input type="checkbox" name="consent" required>
+            <span>I agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Policy</a>, and to being contacted about this booking by email.</span>
+          </label>
+
           <button class="btn btn--full" type="submit">Reserve a seat</button>
           <p class="status" data-status></p>
           <p class="fine">No account required. Please book from 3 to 1 days in advance, and we'll confirm your ride by email at 6:45 PM the evening before departure.</p>
@@ -347,6 +352,11 @@
           <span>Your email address (to receive your 20% discount code)</span>
           <input type="email" name="email" placeholder="you@example.com" required>
         </label>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>I agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Policy</a>, and to receiving my 20% discount code by email.</span>
+        </label>
+
         <button class="btn" type="submit">Submit feedback</button>
         <p class="status" data-status></p>
       </form>
@@ -428,6 +438,11 @@
           <span>Your message</span>
           <textarea name="message" rows="4" placeholder="Which route and time would suit you?" required></textarea>
         </label>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>I agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Policy</a>, and to being contacted about this message.</span>
+        </label>
+
         <button class="btn" type="submit">Send message</button>
         <p class="status" data-status></p>
       </form>
@@ -440,7 +455,7 @@
     <div class="brand brand--foot"><span class="brand__mark" aria-hidden="true"></span><span>SaveOnCab</span></div>
     <p>Morning shared rides from Niagara Falls: Niagara Falls — St. Catharines — Burlington GO, with more routes in development.</p>
     <p class="foot__small">Upper Canada Express · 4761 Crysler Avenue, Niagara Falls, ON L2E 3V9 · <a href="mailto:uppercanadaexpress@gmail.com">uppercanadaexpress@gmail.com</a> · <a href="tel:+14372278865">+1 437-227-8865</a></p>
-    <p class="foot__small"><a href="terms.html">Terms of Use</a> · © 2026 SaveOnCab. Vehicles and drivers are supplied by Niagara Falls Taxi. Arrival times are estimates and cannot be guaranteed.</p>
+    <p class="foot__small"><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · © 2026 SaveOnCab. Vehicles and drivers are supplied by Niagara Falls Taxi. Arrival times are estimates and cannot be guaranteed.</p>
   </div>
 </footer>
 
@@ -449,6 +464,6 @@
   <a class="btn" href="#book">Reserve a seat</a>
 </div>
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

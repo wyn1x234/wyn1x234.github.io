@@ -176,6 +176,12 @@ function wireBooking() {
       email.focus();
       return;
     }
+    const consentBox = form.querySelector('input[name="consent"]');
+    if (consentBox && !consentBox.checked) {
+      setStatus(form, "Please accept the Terms of Use and Privacy Policy.", false);
+      consentBox.focus();
+      return;
+    }
     const route = ROUTES[CONFIG.launchRoute];
     const seats = Number(seatsEl.value) || 1;
     submitForm(form, {
@@ -188,7 +194,8 @@ function wireBooking() {
       email: email.value.trim(),
       phone: phone.value.trim(),
       fare: fareFor(CONFIG.groupShown, CONFIG.launchRoute),
-      passengers: CONFIG.bookedBase + seats
+      passengers: CONFIG.bookedBase + seats,
+      consented_at: new Date().toISOString()
     });
   });
 }
@@ -232,8 +239,15 @@ function wireForms() {
         return;
       }
 
+      const consentBox = form.querySelector('input[name="consent"]');
+      if (consentBox && !consentBox.checked) {
+        setStatus(form, "Please accept the Terms of Use and Privacy Policy.", false);
+        consentBox.focus();
+        return;
+      }
+
       const values = Object.fromEntries(new FormData(form).entries());
-      submitForm(form, { type: form.dataset.form, ...values });
+      submitForm(form, { type: form.dataset.form, ...values, consented_at: new Date().toISOString() });
     });
   });
 }

@@ -132,6 +132,13 @@ a{color:inherit}
 .fare__price b{font-size:1.8rem;letter-spacing:-.03em}
 .hint{color:var(--muted);font-size:.82rem;margin-top:8px;line-height:1.4}
 .fine{color:var(--muted);font-size:.78rem;margin-top:12px;line-height:1.45}
+.consent{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;margin:4px 0 16px;font-size:.82rem;line-height:1.45;color:var(--muted);cursor:pointer}
+.consent input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent-dark);cursor:pointer}
+.consent a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.consent input:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+.consent input:required:invalid+span{color:var(--muted)}
+.form--onDark .consent{color:rgba(244,241,232,.62)}
+.form--onDark .consent a{color:#fff}
 
 .status{font-size:.86rem;margin-top:12px;min-height:20px}
 .status--ok{color:#2f7d4f}
