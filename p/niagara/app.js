@@ -18,19 +18,19 @@ const ROUTES = {
   welland: {
     label: "Niagara Falls — Niagara College, Welland",
     departure: "7:30 AM",
-    pickup: "Niagara Falls 7:30 AM",
+    pickup: "Morrison @ Dorchester hub 7:30 AM",
     fares: { 7: 9.5, 6: 11, 5: 13, 4: 16, 3: 22 }
   },
   brock: {
     label: "Niagara Falls — Brock University, Thorold",
     departure: "7:30 AM",
-    pickup: "Niagara Falls 7:30 AM",
+    pickup: "Morrison @ Dorchester hub 7:30 AM",
     fares: { 7: 8, 6: 10, 5: 11, 4: 12.5, 3: 17 }
   },
   stoney: {
     label: "Niagara Falls — Confederation GO, Stoney Creek",
     departure: "7:30 AM",
-    pickup: "Niagara Falls 7:30 AM",
+    pickup: "Stanley @ Hwy 420 7:30 AM",
     fares: { 7: 19.5, 6: 23, 5: 27.5, 4: 34, 3: 45 }
   }
 };
@@ -59,17 +59,30 @@ function isoDate(d) {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 
+const LAUNCH_DATE = new Date(2026, 11, 15);
+const BOOK_OPEN_DATE = new Date(LAUNCH_DATE.getTime() - 3 * 86400000);
+
 function fillDates() {
+  const now = new Date();
   const options = [];
-  const day = new Date();
-  for (let i = 1; i <= 7 && options.length < 3; i++) {
-    const d = new Date(day.getTime() + i * 86400000);
+  for (let i = 0; i <= 45 && options.length < 5; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    if (d < LAUNCH_DATE) continue;
     const weekday = d.getDay();
     if (weekday === 0 || weekday === 6) continue;
+    const cutoff = new Date(d.getTime() - 86400000);
+    cutoff.setHours(18, 45, 0, 0);
+    if (now >= cutoff) continue;
+    if (d.getTime() - now.getTime() > 72 * 3600000) continue;
     const label = d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
     options.push(`<option value="${isoDate(d)}">${label}</option>`);
   }
-  dateEl.innerHTML = options.join("");
+  if (options.length) {
+    dateEl.innerHTML = options.join("");
+  } else {
+    const open = BOOK_OPEN_DATE.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+    dateEl.innerHTML = `<option value="">Bookings open ${open}</option>`;
+  }
 }
 
 function render() {
@@ -84,7 +97,7 @@ function render() {
   totalEl.textContent = "Total for " + seats + (seats === 1 ? " seat: " : " seats: ") + money(fare * seats) + ".";
 
   const chosen = dateEl.options[dateEl.selectedIndex];
-  const day = chosen ? chosen.textContent : "";
+  const day = chosen && chosen.value ? chosen.textContent : "";
   labelEl.textContent = day ? day + " · " + route.departure : route.departure;
 
   hintEl.textContent = total > CONFIG.groupShown
@@ -162,6 +175,28 @@ function submitForm(form, payload) {
 function wireBooking() {
   const form = $("book");
   if (!form) return;
+  const petsEl = $("pets");
+  const serviceNote = $("serviceNote");
+  const bagsLargeEl = $("bagsLarge");
+  const bagsSmallEl = $("bagsSmall");
+  const childrenEl = $("children");
+  const luggageHint = $("luggageHint");
+  const syncLuggage = () => {
+    if (!luggageHint) return;
+    const used = Number(bagsLargeEl.value) + Number(bagsSmallEl.value) / 2;
+    luggageHint.textContent = "Luggage space used: " + used + " of 4.";
+    luggageHint.classList.toggle("hint--warn", used > 4);
+  };
+  if (bagsLargeEl && bagsSmallEl) {
+    bagsLargeEl.addEventListener("change", syncLuggage);
+    bagsSmallEl.addEventListener("change", syncLuggage);
+    syncLuggage();
+  }
+  if (petsEl && serviceNote) {
+    const syncService = () => { serviceNote.hidden = petsEl.value !== "Service animal"; };
+    petsEl.addEventListener("change", syncService);
+    syncService();
+  }
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const email = form.querySelector('[name="email"]');
@@ -182,8 +217,28 @@ function wireBooking() {
       consentBox.focus();
       return;
     }
-    const route = ROUTES[CONFIG.launchRoute];
+    if (!dateEl.value) {
+      setStatus(form, "The first rides leave on 15 December, and booking opens 12 December. Leave your email in the contact form and we'll remind you.", false);
+      return;
+    }
     const seats = Number(seatsEl.value) || 1;
+    const large = Number(bagsLargeEl.value) || 0;
+    const small = Number(bagsSmallEl.value) || 0;
+    if (large + small / 2 > 4) {
+      setStatus(form, "The luggage space on this van is full: four large bags or eight small ones. Write to us and we'll arrange a second vehicle.", false);
+      return;
+    }
+    const kids = Number(childrenEl.value) || 0;
+    if (kids > 0 && seats < kids + 1) {
+      setStatus(form, "Add a seat for the adult travelling with the child — children ride with an adult.", false);
+      return;
+    }
+    if (kids > 1) {
+      setStatus(form, "Two or more children per adult are arranged by phone: call +1 437-227-8865 and we'll sort out the seats.", false);
+      return;
+    }
+    const petChoice = $("pets").value;
+    const route = ROUTES[CONFIG.launchRoute];
     submitForm(form, {
       type: "booking",
       route: route.label,
@@ -191,6 +246,10 @@ function wireBooking() {
       date: dateEl.value,
       time: route.departure,
       seats: seats,
+      children: kids,
+      baggage: large + " large, " + small + " small",
+      pets: petChoice,
+      serviceAnimal: petChoice === "Service animal" ? "yes" : "no",
       email: email.value.trim(),
       phone: phone.value.trim(),
       fare: fareFor(CONFIG.groupShown, CONFIG.launchRoute),

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SaveOnCab — shared taxi rides from Niagara Falls, every morning</title>
 <meta name="description" content="Shared morning rides from Niagara Falls: pay for your seat, not the whole taxi. Niagara Falls — St. Catharines — Burlington GO, plus more routes in development.">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 <a class="skip" href="#book">Skip to booking</a>
@@ -40,7 +40,7 @@
   <section class="hero">
     <div class="wrap hero__copy">
       <h1>A smarter way from Niagara to anywhere.</h1>
-      <p class="hero__sub">Using a taxi cab by paying much less, only for your seat. We take care of your ride. You enjoy the journey.</p>
+      <p class="hero__sub">Using a taxi cab by paying much less, only for your seat.<br>We take care of your ride.<br>You enjoy the journey.</p>
     </div>
 
     <div class="wrap">
@@ -51,35 +51,25 @@
     </div>
   </section>
 
-  <section class="strip">
-    <div class="wrap strip__in">
-      <div><b>6:45 AM</b><span>leaves Niagara Falls</span></div>
-      <div><b>Mon–Fri</b><span>every weekday</span></div>
-      <div><b>Up to 7</b><span>passengers per vehicle</span></div>
-      <div><b>8:05 AM</b><span>is scheduled arrival at Burlington GO</span></div>
-    </div>
-  </section>
-
   <section class="section" id="how">
     <div class="wrap">
       <p class="eyebrow">How it works</p>
-      <h2>Shared ride, single seat, one email.</h2>
+      <h2>Shared ride, single seat.</h2>
       <p class="lead">The same for any route we run: you book a seat, we put the passengers together, and everyone pays less than a private cab.</p>
       <ol class="flow">
         <li class="flow__step">
           <span class="flow__n">1</span>
           <h3>Choose a route</h3>
-          <p>Our routes leave Niagara Falls every weekday morning. Pick the one that suits your day — new destinations are added as demand grows.</p>
         </li>
         <li class="flow__step">
           <span class="flow__n">2</span>
           <h3>Book your seat</h3>
-          <p>No account, no password: an email address is enough. Please book your trip with us from 3 to 1 days in advance.</p>
+          <p>An email address is enough. Book 72 to 12 hours before departure.</p>
         </li>
         <li class="flow__step">
           <span class="flow__n">3</span>
-          <h3>We group the passengers</h3>
-          <p>Bookings close at 6:45 PM the evening before departure. We finalise the groups and the vehicles, and the more passengers travel, the less each pays.</p>
+          <h3>Get your confirmation</h3>
+          <p>Within an hour after 6:45 PM on the evening before departure, we email you the final fare and the number of passengers in your vehicle. The more people travel, the less each pays.</p>
         </li>
       </ol>
     </div>
@@ -87,9 +77,9 @@
 
   <section class="section section--deep" id="burlington">
     <div class="wrap">
-      <p class="eyebrow">Now launching</p>
+      <p class="eyebrow">Launching in a few weeks</p>
       <h2>Niagara Falls — St. Catharines — Burlington GO</h2>
-      <p class="lead">Our first commuter route, running every weekday morning and timed for the GO train into Toronto.</p>
+      <p class="lead">In a few weeks we are going to launch our first commuter route: every weekday morning, timed for the GO train into Toronto.</p>
 
       <figure class="mapcard">
         <svg viewBox="0 0 1000 300" role="img" aria-label="Route map: downtown Niagara Falls 6:45 AM, Fairview Mall St. Catharines 7:05 AM, Burlington GO station 7:55 to 8:05 AM">
@@ -173,6 +163,56 @@
 
           <div class="field-row">
             <label class="field">
+              <span>Large suitcases</span>
+              <select id="bagsLarge" name="bagsLarge">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Small bags</span>
+              <select id="bagsSmall" name="bagsSmall">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint" id="luggageHint">Luggage space used: 0 of 4.</p>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Children (10+)</span>
+              <select id="children" name="children">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Pets</span>
+              <select id="pets" name="pets">
+                <option value="No pets">No pets</option>
+                <option value="Pet in a carrier">Pet in a carrier</option>
+                <option value="Service animal">Service animal</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint" id="serviceNote" hidden>Service animals travel at no charge and with no advance notice — book a seat as usual. We pass the note to your driver so the seating is planned ahead.</p>
+          <p class="hint">One child per adult books straight away. Two or more — call us and we'll arrange it by hand. Pets travel in a carrier only; service animals are welcome without one.</p>
+
+          <div class="field-row">
+            <label class="field">
               <span>Email</span>
               <input type="email" name="email" placeholder="you@example.com" required>
             </label>
@@ -189,7 +229,7 @@
 
           <button class="btn btn--full" type="submit">Reserve a seat</button>
           <p class="status" data-status></p>
-          <p class="fine">No account required. Please book from 3 to 1 days in advance, and we'll confirm your ride by email at 6:45 PM the evening before departure.</p>
+          <p class="fine">No account required. Please book 72 to 12 hours before departure, and we'll confirm your ride by email on the evening before.</p>
         </form>
       </div>
     </div>
@@ -198,21 +238,33 @@
   <section class="section" id="routes">
     <div class="wrap">
       <p class="eyebrow">Next routes</p>
-      <h2>Three more morning routes in development.</h2>
+      <h2>3 new morning routes are in development.</h2>
       <p class="lead">Same idea, different destinations. Departure is 7:30 AM from Niagara Falls; the fare depends on how many passengers travel.</p>
 
       <div class="rules">
         <article class="rule">
           <h3>Niagara College, Welland</h3>
-          <p>Leaves Niagara Falls at 7:30 AM. From $9.50 per passenger when seven travel.</p>
+          <p>Pickup at Morrison @ Dorchester hub in Niagara Falls, leaves at 7:30 AM.</p>
+          <table class="rate">
+            <thead><tr><th># of passengers</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th></tr></thead>
+            <tbody><tr><td>Rate per person</td><td>$9.50</td><td>$11.00</td><td>$13.00</td><td>$16.00</td><td>$22.00</td></tr></tbody>
+          </table>
         </article>
         <article class="rule">
           <h3>Brock University, Thorold</h3>
-          <p>Leaves Niagara Falls at 7:30 AM. From $8.00 per passenger when seven travel.</p>
+          <p>Pickup at Morrison @ Dorchester hub in Niagara Falls, leaves at 7:30 AM.</p>
+          <table class="rate">
+            <thead><tr><th># of passengers</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th></tr></thead>
+            <tbody><tr><td>Rate per person</td><td>$8.00</td><td>$10.00</td><td>$11.00</td><td>$12.50</td><td>$17.00</td></tr></tbody>
+          </table>
         </article>
         <article class="rule">
           <h3>Confederation GO, Stoney Creek</h3>
-          <p>Leaves Niagara Falls at 7:30 AM. From $19.50 per passenger when seven travel.</p>
+          <p>Pickup at Stanley @ Hwy 420, leaves at 7:30 AM.</p>
+          <table class="rate">
+            <thead><tr><th># of passengers</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th></tr></thead>
+            <tbody><tr><td>Rate per person</td><td>$19.50</td><td>$23.00</td><td>$27.50</td><td>$34.00</td><td>$45.00</td></tr></tbody>
+          </table>
         </article>
       </div>
       <p class="note">These routes are still being prepared. Leave your email in the form below and we'll tell you when they open — or request a destination of your own.</p>
@@ -247,27 +299,12 @@
           <p class="calc__total">Whole van: <b id="calcTotal">$244.30</b> · departure <span id="calcTime">6:45 AM</span></p>
           <p class="note">This is the maximum for the group size you choose. At 6:45 PM we finalise the groups — if more passengers join, your fare goes down.</p>
         </div>
-
-        <div class="price-wrap">
-          <table class="price">
-            <thead>
-              <tr><th>Route</th><th>7 passengers</th><th>6</th><th>5</th><th>4</th><th>3</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Burlington GO</td><td>34.90</td><td>39.90</td><td>49.90</td><td>49.90</td><td>59.90</td></tr>
-              <tr><td>Niagara College, Welland</td><td>9.50</td><td>11.00</td><td>13.00</td><td>16.00</td><td>22.00</td></tr>
-              <tr><td>Brock University, Thorold</td><td>8.00</td><td>10.00</td><td>11.00</td><td>12.50</td><td>17.00</td></tr>
-              <tr><td>Confederation GO, Stoney Creek</td><td>19.50</td><td>23.00</td><td>27.50</td><td>34.00</td><td>45.00</td></tr>
-            </tbody>
-          </table>
-          <p class="note">Price per passenger in Canadian dollars, taxes included.</p>
-        </div>
       </div>
 
       <div class="terms">
         <h3>What's included</h3>
         <p>Comfortable vehicles operated by Niagara Falls Taxi, with seating for up to seven passengers. Wheelchair-accessible minivans are available. Professional drivers from a Niagara-based company with nearly 50 years of experience and $5 million in commercial liability insurance.</p>
-        <p>Please book your trip with us from 3 to 1 days in advance. Special discounts for regular commuters start at five rides per month.</p>
+        <p>Please book 72 to 12 hours before departure. Special discounts for regular commuters start at five rides per month.</p>
       </div>
     </div>
   </section>
@@ -279,15 +316,16 @@
       <div class="rules">
         <article class="rule">
           <h3>Luggage</h3>
-          <p>Each van can accommodate up to four large bags or eight small bags. If you need to bring additional luggage, please mention it in your booking notes.</p>
+          <p>Each van holds four large bags or eight small ones — one large bag counts as two small. The booking form keeps your count within that limit: if the van's luggage space is already taken, it will tell you so and ask you to write to us. In that case we arrange a second vehicle rather than leave anyone behind.</p>
         </article>
         <article class="rule">
           <h3>Children</h3>
-          <p>Children must be at least 10 years old and accompanied by an adult. A maximum of one child per adult is permitted. Children under 10 can't use this shared service for now and will need private transportation.</p>
+          <p>Children travel from the age of 10, always with an adult. One child per adult goes straight into the booking. Two or more children per adult? Leave the booking and call <a href="tel:+14372278865">+1 437-227-8865</a> — we arrange those rides by hand so a calm family of three doesn't lose its seats. Children under 10 need a private car for now.</p>
         </article>
         <article class="rule">
-          <h3>Pets</h3>
-          <p>Pets are welcome only when transported in an appropriate carrier. If your pet isn't in a carrier, the driver may refuse transportation, and the fare will still be charged.</p>
+          <h3>Pets and service animals</h3>
+          <p>Pets travel in a carrier only — on your lap or loose in the cabin is not allowed, and a pet without a carrier means the driver may refuse the ride while the fare stays due.</p>
+          <p>Service animals are not pets. Under the Accessibility for Ontarians with Disabilities Act and the Ontario Human Rights Code we carry them at no charge, in or out of a carrier, and we never ask for proof, certificates or advance notice. Choose “Service animal” when you book so your driver can plan the seating. If another passenger has a severe allergy, we move one of them to another seat or send a different vehicle — we don't turn the service animal away.</p>
         </article>
         <article class="rule">
           <h3>Accessibility</h3>
@@ -309,7 +347,7 @@
     <div class="wrap request">
       <div class="request__copy">
         <p class="eyebrow">Help us improve the service</p>
-        <h2>Five quick questions. Two minutes of your time. Get 20% off your first ride!</h2>
+        <h2>Please help us improve the service and get 20% off your first ride by answering 5 short questions.</h2>
         <p class="lead">We're getting ready to launch, and your feedback will help us finalise the schedule. Let us know what would work best for your daily commute.</p>
         <p class="note">Please note that the fares and schedules shown above are preliminary and may change before the service launches.</p>
       </div>
@@ -337,12 +375,16 @@
           <input type="text" name="route" placeholder="e.g. Brock University, or your own destination">
         </label>
         <label class="field">
-          <span>4. Would you be interested in a return service from Burlington or Hamilton to St. Catharines or Niagara Falls?</span>
+          <span>4. Would you be interested in a daily (or regular) return service to Niagara from Burlington or anywhere else? If yes, from where?</span>
           <select name="return">
             <option>Yes, every day</option>
             <option>Sometimes</option>
             <option>No</option>
           </select>
+        </label>
+        <label class="field">
+          <span>If yes, from where?</span>
+          <input type="text" name="returnFrom" placeholder="e.g. Burlington GO, Hamilton, Oakville">
         </label>
         <label class="field">
           <span>5. Is there anything else you'd like us to add or change?</span>
@@ -373,7 +415,7 @@
       <div class="faq__list">
         <details>
           <summary>How far in advance can I book? When do bookings close?</summary>
-          <p>Please book from 3 to 1 days in advance — that keeps a card authorisation valid until the day of travel. Bookings close at 6:45 PM the evening before departure for all morning routes; at that time we confirm your ride, the final passenger numbers and your fare.</p>
+          <p>Please book 72 to 12 hours before departure — that keeps a card authorisation valid until the day of travel. Bookings close at 6:45 PM the evening before departure for all morning routes; at that time we confirm your ride, the final passenger numbers and your fare.</p>
         </details>
         <details>
           <summary>Do I need an account?</summary>
@@ -464,6 +506,6 @@
   <a class="btn" href="#book">Reserve a seat</a>
 </div>
 
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
