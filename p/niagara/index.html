@@ -113,10 +113,12 @@
           </g>
           <g class="route-marker" aria-hidden="true" visibility="hidden">
             <circle r="13" fill="#f2b705" stroke="#111214" stroke-width="4"/>
-            <!-- Hold at St. Catharines for 0.6s, then linger at Burlington GO before restarting. -->
-            <animateMotion id="qew-trip" begin="indefinite" dur="6s" repeatCount="indefinite"
-              calcMode="spline" keyTimes="0;0.28;0.38;0.83;1" keyPoints="0;0.3482138;0.3482138;1;1"
-              keySplines="0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0 0 1 1">
+            <!-- Travel in both directions, holding at each end and at St. Catharines. -->
+            <animateMotion id="qew-trip" begin="indefinite" dur="12s" repeatCount="indefinite"
+              calcMode="spline"
+              keyTimes="0;0.14;0.19;0.415;0.5;0.725;0.775;0.915;1"
+              keyPoints="0;0.3482138;0.3482138;1;1;0.3482138;0.3482138;0;0"
+              keySplines="0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0 0 1 1">
               <mpath href="#qew-road"/>
             </animateMotion>
           </g>
