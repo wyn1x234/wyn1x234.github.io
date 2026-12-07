@@ -350,6 +350,23 @@ function wireForms() {
   });
 }
 
+function wireSurvey() {
+  const form = document.querySelector('[data-form="feedback"]');
+  const interest = form.elements.namedItem("return");
+  const origin = form.elements.namedItem("returnFrom");
+  const originField = origin.closest("label");
+
+  function syncOriginField() {
+    const hideOrigin = interest.value === "No";
+    origin.disabled = hideOrigin;
+    originField.hidden = hideOrigin;
+  }
+
+  interest.addEventListener("change", syncOriginField);
+  form.addEventListener("reset", () => queueMicrotask(syncOriginField));
+  syncOriginField();
+}
+
 function wireNavigation() {
   const toggle = document.querySelector(".menu-toggle");
   const nav = $("sections");
@@ -395,6 +412,7 @@ for (const field of [dateEl, $("pickup")]) field.addEventListener("change", rend
 for (const field of [$("bagsLarge"), $("bagsSmall")]) field.addEventListener("change", syncBags);
 $("pets").addEventListener("change", syncService);
 wireForms();
+wireSurvey();
 wireCalc();
 wireNavigation();
 const trip = $("qew-trip");
@@ -409,17 +427,18 @@ if (typeof trip.beginElement === "function") {
 
   function updateRouteMotion() {
     playback.hidden = motionPreference.matches;
-    marker.setAttribute("visibility", started && !motionPreference.matches ? "visible" : "hidden");
-    if (!visible || paused || motionPreference.matches) {
+    const playing = visible && !paused && !motionPreference.matches;
+    if (playing && !started) {
+      // Start at the first frame before showing the marker.
       routeMap.pauseAnimations();
-      return;
-    }
-    routeMap.unpauseAnimations();
-    if (!started) {
+      routeMap.setCurrentTime(0);
       trip.beginElement();
+      routeMap.setCurrentTime(0);
       started = true;
-      marker.setAttribute("visibility", "visible");
     }
+    marker.setAttribute("visibility", started && !motionPreference.matches ? "visible" : "hidden");
+    if (playing) routeMap.unpauseAnimations();
+    else routeMap.pauseAnimations();
   }
 
   playback.addEventListener("click", () => {
